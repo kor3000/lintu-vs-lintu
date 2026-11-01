@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useEffect, useRef, useState } from "react";
 import { useT } from 'next-i18next/client';
 import { getOrderOptions, getFamilyOptions, getSearchOptions } from "./actions";

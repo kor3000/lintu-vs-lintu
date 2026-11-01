@@ -1,39 +1,31 @@
+// Store language used for bird species common names
+
 type Observer = {
   update: (lang: string) => void
 };
 
 class LanguageStore {
-  uiObservers: Observer[];
-  nameObservers: Observer[];
-  uiLang: string;
+  observers: Observer[];
   nameLang: string;
 
   constructor() {
-    this.uiObservers = [];
-    this.nameObservers = [];
-    this.uiLang = 'en';
-    this.nameLang = 'fi';
+    this.observers = [];
+    this.nameLang = 'en';
   }
 
-  // Register observer
-  addObserver(observer: Observer, names = true, ui = false) {
-    if (names) this.nameObservers.push(observer);
-    if (ui) this.uiObservers.push(observer);
+  addObserver(observer: Observer) {
+    this.observers.push(observer);
   }
 
-  // Remove observer
   removeObserver(observer: Observer) {
-    this.nameObservers = this.nameObservers.filter(obs => obs !== observer);
-  }
-
-  setUILang(lang: string) {
-    this.uiLang = lang;
-    this.uiObservers.forEach(obs => obs.update(this.uiLang));
+    this.observers = this.observers.filter(obs => obs !== observer);
   }
 
   setNameLang(lang: string) {
+    if (lang === this.nameLang) return;
+
     this.nameLang = lang;
-    this.nameObservers.forEach(obs => obs.update(this.nameLang));
+    this.observers.forEach(obs => obs.update(this.nameLang));
   }
 }
 

@@ -12,7 +12,9 @@ const nextConfig: NextConfig = {
         hostname: "inaturalist-open-data.**.amazonaws.com"
       }
     ]
-  }
+  },
+  cacheComponents: true,
+  partialPrefetching: true
 };
 
 export default nextConfig;

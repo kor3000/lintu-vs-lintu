@@ -18,6 +18,11 @@
   },
   "settings_modal": {
     "select_ui_lang": "Valitse käyttöliittymän kieli",
-    "select_species_lang": "Valitse lajien nimien kieli"
-  }
+    "select_species_lang": "Valitse lajien nimien kieli",
+    "search": "Hae...",
+    "speciesCount": "({{count}} lajia)",
+    "speciesCount_one": "({{count}} laji)",
+    "speciesCount_other": "({{count}} lajia)"
+  },
+  "view_license": "Avaa lisenssi klikkaamalla."
 }

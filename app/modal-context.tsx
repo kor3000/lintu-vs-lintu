@@ -10,6 +10,9 @@ import Draggable from 'react-draggable';
 import { Trans, useT, useChangeLanguage } from 'next-i18next/client';
 import { uiLanguages, type UiLanguage } from '../i18n.config';
 import { MaterialSymbolsClose } from "./common/icons"
+import Logger from "./common/logger";
+import languageStore from "./stores/language-store";
+import { type LanguageDetails } from "./actions";
 
 type ModalType = "info" | "settings";
 
@@ -41,24 +44,66 @@ const DraggableModalDialog = ({ nodeRef, ...props }: DraggableModalDialogProps) 
   );
 };
 
-const findInitialLanguage = (code: string) => {
+const findUiLanguage = (code: string) => {
   const lang = uiLanguages.find((l) => l.code === code);
   if (lang) return lang;
 
+  Logger.warn(`Unable to find language with code "${code}" among UI languages. Using English as fallback.`);
   return { code: 'en', localName: 'English' };
 }
 
-export const ModalProvider = ({ children }: { children: React.ReactNode }) => {
+const findNameLanguage = (code: string, langs: LanguageDetails[]) => {
+  let lang = langs.find((l) => l.code === code);
+  if (lang) return lang;
+
+  if (code !== 'en') {
+    Logger.warn(`Unable to find language with code "${code}" among database languages. Using English as fallback.`);
+    lang = langs.find((l) => l.code === 'en');
+    if (lang) return lang;
+  }
+
+  Logger.error('No suitable candidate found among database languages.')
+
+  return { name: 'English', code: 'en', _count: { speciesNames: 0 }};
+}
+
+type ModalProps = {
+  children: React.ReactNode;
+  nameLanguages: LanguageDetails[]
+}
+export const ModalProvider = ({ nameLanguages, children }: ModalProps) => {
   const { t, i18n } = useT();
   const [activeModal, setActiveModal] = useState<ModalType | null>(null);
-  const [selectedLang, setSelectedLang] = useState<UiLanguage>(findInitialLanguage(i18n.language));
+  const [uiLang, setUiLang] = useState<UiLanguage>(findUiLanguage(i18n.language));
+  const [nameLang, setNameLang] = useState<LanguageDetails>(findNameLanguage(languageStore.nameLang, nameLanguages));
+  const [filterText, setFilterText] = useState<string>('');
   const nodeRef = useRef<HTMLDivElement>(null);
   const changeLanguage = useChangeLanguage()
 
-  const closeModal = () => setActiveModal(null);
+  const closeModal = () => {
+    setFilterText('');
+    setActiveModal(null);
+  };
   const toggleModal = (modal: ModalType) => {
     setActiveModal((currentModal) => currentModal === modal ? null : modal);
   };
+
+  useEffect(()=> {
+    const langUpdate = {
+      update: (code: string) => {
+        if (code === nameLang.code) return;
+
+        setNameLang(findNameLanguage(code, nameLanguages))
+      }
+    };
+    languageStore.addObserver(langUpdate);
+    const lang = localStorage.getItem('speciesNameLanguage');
+
+    if (lang && lang !== languageStore.nameLang) {
+      languageStore.setNameLang(lang);
+    }
+    return () => languageStore.removeObserver(langUpdate);
+  }, [])
 
   useEffect(() => {
     if (!activeModal) return;
@@ -104,35 +149,81 @@ export const ModalProvider = ({ children }: { children: React.ReactNode }) => {
     modalFooter = closeBtn();
   } else if (activeModal === "settings") {
     modalTitle = t('settings');
+    const txt = filterText.trim().toLowerCase()
+    const opts = txt === ''
+      ? nameLanguages
+      : nameLanguages.filter((l) => l.name.toLowerCase().includes(txt));
     modalContent = (
       <div className="dropdown-container">
-        <div>{t('settings_modal.select_ui_lang')}</div>
-        <DropdownButton
-          id="dropdown-basic-button"
-          title={selectedLang.localName}
-          onSelect={(key) => {
-            if (!key) return;
+        <div className="setting-container">
+          <div>{t('settings_modal.select_ui_lang')}</div>
+          <DropdownButton
+            id="ui-lang-dropdown-button"
+            title={uiLang.localName}
+            onSelect={(key) => {
+              if (!key) return;
 
-            const lang = uiLanguages.find((l) => l.code === key);
-            if (lang) {
-              setSelectedLang(lang);
-            }
-          }}
-        >
-          {uiLanguages.map((l) => (
-            <Dropdown.Item
-              key={`lang-${l.code}`}
-              eventKey={l.code}
-              active={l.code === selectedLang.code}
-            >
-              {l.localName}
-            </Dropdown.Item>
-          ))}
-        </DropdownButton>
+              const lang = uiLanguages.find((l) => l.code === key);
+              if (lang) {
+                setUiLang(lang);
+              }
+            }}
+          >
+            {uiLanguages.map((l) => (
+              <Dropdown.Item
+                key={`ui-lang-${l.code}`}
+                eventKey={l.code}
+                active={l.code === uiLang.code}
+              >
+                {l.localName}
+              </Dropdown.Item>
+            ))}
+          </DropdownButton>
+        </div>
+        <div className="setting-container">
+          <div>{t('settings_modal.select_species_lang')}</div>
+          <DropdownButton
+            id="name-lang-dropdown-button"
+            className="scroll-dropdown"
+            title={`${nameLang.name} ${t('settings_modal.speciesCount', {count: nameLang._count.speciesNames})}`}
+            onSelect={(key) => {
+              if (!key) return;
+
+              const lang = findNameLanguage(key, nameLanguages)
+              if (lang) {
+                setNameLang(lang);
+              }
+            }}
+          >
+            <input
+              type="text"
+              placeholder={t('settings_modal.search')}
+              className="search-filter-input"
+              onChange={(e) => setFilterText(e.target.value)}
+            />
+            <Dropdown.Divider />
+            <div className="scrollable-items">
+              {opts.map((l) => (
+                <Dropdown.Item
+                  key={`name-lang-${l.code}`}
+                  eventKey={l.code}
+                  active={l.code === nameLang.code}
+                >
+                  <span>{l.name}{' '}</span>
+                  <span>{t('settings_modal.speciesCount', {count: l._count.speciesNames})}</span>
+                </Dropdown.Item>
+              ))}
+            </div>
+          </DropdownButton>
+        </div>
       </div>
     );
     const saveChanges = () => {
-      changeLanguage(selectedLang.code);
+      changeLanguage(uiLang.code);
+      if (nameLang.code !== languageStore.nameLang) {
+        languageStore.setNameLang(nameLang.code);
+        localStorage.setItem('speciesNameLanguage', nameLang.code);
+      }
       closeModal();
     };
     modalFooter = (
@@ -152,7 +243,6 @@ export const ModalProvider = ({ children }: { children: React.ReactNode }) => {
         <Modal
           show={!!activeModal}
           onHide={closeModal}
-          centered={true}
           nodeRef={nodeRef}
           dialogAs={DraggableModalDialog}
           backdrop

@@ -1,5 +1,5 @@
 "use server";
-
+import { cacheLife } from 'next/cache'
 import api from "./api/[[...route]]/route";
 
 type OrderOption = { id: number; name: string };
@@ -24,6 +24,11 @@ type SpeciesDetails = {
     family: { name: string; order: { name: string } };
   };
   names: { name: string }[];
+};
+export type LanguageDetails = {
+  name: string;
+  code: string;
+  _count: { speciesNames: number }
 };
 
 const parseApiResponse = async <T>(response: Response): Promise<T> => {
@@ -64,4 +69,11 @@ export const getSpeciesByIds = async (
 ): Promise<SpeciesDetails[]> => {
   const query = new URLSearchParams({ ids: ids.join(","), languageCode });
   return parseApiResponse(await api.request(`/api/species?${query}`));
+};
+
+export const getLanguages = async (): Promise<LanguageDetails[]> => {
+  'use cache';
+  cacheLife('max');
+
+  return parseApiResponse(await api.request("/api/languages"));
 };

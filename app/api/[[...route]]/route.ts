@@ -5,6 +5,7 @@ import status from "./status";
 import species from "./species";
 import family from "./family";
 import order from "./order";
+import language from "./language";
 
 const api = new Hono<AppEnv>().basePath('/api');
 
@@ -14,6 +15,7 @@ api.route("/", status);
 api.route("/", species);
 api.route("/", family);
 api.route("/", order);
+api.route("/", language);
 
 export const GET = handle(api)
 export const POST = handle(api)

@@ -1,5 +1,7 @@
+'use client'
+
 import Image from "next/image";
-import React, { useEffect, useState, useReducer } from "react";
+import React, { useEffect, useState, useReducer, useRef } from "react";
 import { useT } from 'next-i18next/client';
 import { getSpeciesByIds } from "./actions";
 import { /*SizeData,*/ SpeciesActionKind, SpeciesAction } from "./common/types";
@@ -9,25 +11,32 @@ import speciesStore from "./stores/species-store";
 
 type DatabaseSpecies = Awaited<ReturnType<typeof getSpeciesByIds>>[number];
 type SpeciesStateAction =
-  | { type: "add"; species: DatabaseSpecies }
-  | { type: "remove"; id: number };
+  | { type: "add"; species: DatabaseSpecies; }
+  | { type: "remove"; id: number; }
+  | { type: "replace"; speciesArray: DatabaseSpecies[]; };
 
 const speciesReducer = (
   state: DatabaseSpecies[],
   action: SpeciesStateAction
 ) => {
-  if (action.type === "remove") {
-    return state.filter((species) => species.id !== action.id);
+  switch (action.type) {
+    case "remove":
+      return state.filter((species) => species.id !== action.id);
+    case "add":
+      return state.some((species) => species.id === action.species.id)
+        ? state
+        : [...state, action.species];
+    case "replace":
+      return action.speciesArray;
+    default:
+      return state;
   }
-
-  return state.some((species) => species.id === action.species.id)
-    ? state
-    : [...state, action.species];
 };
 
 const SpeciesContainer = () => {
   const [speciesState, dispatch] = useReducer(speciesReducer, []);
   const [nameLang, setNameLang] = useState<string>(languageStore.nameLang);
+  const prevNameLang = useRef<string>(languageStore.nameLang);
   const [lastAction, setLastAction] = useState<SpeciesAction | null>(speciesStore.lastAction);
   const { t } = useT();
 
@@ -49,7 +58,7 @@ const SpeciesContainer = () => {
   }, []);
 
   useEffect(() => {
-    if (!lastAction) return;
+    if (!lastAction || nameLang !== prevNameLang.current) return;
 
     if (lastAction.type === SpeciesActionKind.REMOVE) {
       dispatch({ type: "remove", id: lastAction.id });
@@ -61,6 +70,18 @@ const SpeciesContainer = () => {
       dispatch({ type: "add", species: species[0] });
     });
   }, [lastAction, nameLang]);
+
+  useEffect(() => {
+    if (nameLang === prevNameLang.current) return;
+
+    prevNameLang.current = nameLang;
+    if (speciesState.length === 0) return;
+
+    const ids = speciesState.map((s) => s.id);
+    getSpeciesByIds(ids, nameLang).then((species) => {
+      dispatch({ type: "replace", speciesArray: species });
+    });
+  }, [nameLang, speciesState])
 
   /*const renderSizeData = (type: string, size: SizeData | undefined) => {
     const label = <b>{type}:</b>;
@@ -104,7 +125,7 @@ const SpeciesContainer = () => {
                 href={s.images[0].license.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={`${s.images[0].attribution}. Click to view license.`}
+                title={`${s.images[0].attribution}. ${t('view_license')}`}
               >
                 <Image
                   src={s.images[0].url}

@@ -18,6 +18,11 @@
   },
   "settings_modal": {
     "select_ui_lang": "Select interface language",
-    "select_species_lang": "Select species common name language"
-  }
+    "select_species_lang": "Select species common name language",
+    "search": "Search...",
+    "speciesCount": "({{count}} species)",
+    "speciesCount_one": "({{count}} species)",
+    "speciesCount_other": "({{count}} species)"
+  },
+  "view_license": "Click to view license."
 }

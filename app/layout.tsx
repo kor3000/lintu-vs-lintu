@@ -6,6 +6,7 @@ import { ModalProvider } from "./modal-context";
 import { initServerI18next, getT, getResources, generateI18nStaticParams } from 'next-i18next/server';
 import { I18nProvider } from 'next-i18next/client';
 import i18nConfig from '../i18n.config';
+import { getLanguages } from "./actions";
 
 initServerI18next(i18nConfig);
 
@@ -28,9 +29,18 @@ export const metadata: Metadata = {
   description: "Compare bird species",
 };
 
+export const instant = false;
+
+const fetchLanguages = async () => {
+  'use cache'
+  const langs = await getLanguages();
+  return langs;
+}
+
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const { i18n, lng } = await getT('common');
   const resources = getResources(i18n, ['common'], [lng, 'en']);
+  const langs = await fetchLanguages();
 
   return (
     <html
@@ -39,7 +49,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <I18nProvider language={lng} resources={resources}>
-          <ModalProvider>{children}</ModalProvider>
+          <ModalProvider nameLanguages={langs}>{children}</ModalProvider>
         </I18nProvider>
       </body>
     </html>

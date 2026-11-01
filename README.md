@@ -15,6 +15,8 @@ MVP with the following features:
 - Data from AviList, iNaturalist and Wikidata is parsed and seeded to Prisma PostgreSQL database
 - API established using Hono and Next.js routing
 - Unit tests for seed functions and API calls
+- Toggle UI language
+- Toggle for species common name language
 
 ## Set up
 
@@ -161,8 +163,6 @@ Future plans for the project:
 - Graphic size comparison widget
 - Range information
 - Filter species by location
-- Toggle for species common name language
-- Toggle for app language
 - Habitat information
 - Behavior information
 - Breeding information

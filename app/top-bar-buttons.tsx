@@ -1,3 +1,5 @@
+'use client'
+
 import React from "react";
 import { useT } from 'next-i18next/client';
 import { MdiInformationOutline, MdiCog } from "./common/icons"
