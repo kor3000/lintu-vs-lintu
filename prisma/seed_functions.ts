@@ -308,7 +308,8 @@ const createSpecies = async (row: ParsedCSVRow): Promise<Species> => {
 
   // Create resources
   for (const k of Object.keys(aviListResourceNameMap)) {
-    const url = row[k];
+    let url = row[k];
+    if (k.startsWith('Birds_')) url = `${url}cur/introduction`;
     await createResourceUrl(url, species, k as keyof typeof resourceNameMap);
   }
 

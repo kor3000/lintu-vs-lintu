@@ -24,5 +24,19 @@
     "speciesCount_one": "({{count}} laji)",
     "speciesCount_other": "({{count}} lajia)"
   },
-  "view_license": "Avaa lisenssi klikkaamalla."
+  "view_license": "Avaa lisenssi klikkaamalla.",
+  "taxon_identifiers": "Taksonitunnisteet",
+  "open_in_new_tab": "Avaa sivu uuteen välilehteen",
+  "resources": "Ulkoiset resurssit",
+  "conservation_status": "Uhanalaisuusluokitus",
+  "iucn": {
+    "LC": "Elinvoimainen",
+    "NT": "Silmälläpidettävä",
+    "VU": "Vaarantunut",
+    "EN": "Erittäin uhanalainen",
+    "CR": "Äärimmäisen uhanalainen",
+    "EW": "Luonnosta hävinnyt",
+    "EX": "Hävinnyt",
+    "threatened": "Uhanalainen"
+  }
 }

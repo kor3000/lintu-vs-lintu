@@ -24,5 +24,19 @@
     "speciesCount_one": "({{count}} species)",
     "speciesCount_other": "({{count}} species)"
   },
-  "view_license": "Click to view license."
+  "view_license": "Click to view license.",
+  "taxon_identifiers": "Taxon identifiers",
+  "open_in_new_tab": "Open page in new tab",
+  "resources": "External resources",
+  "conservation_status": "Conservation status",
+  "iucn": {
+    "LC": "Least concern",
+    "NT": "Near threatened",
+    "VU": "Vulnerable",
+    "EN": "Endangered",
+    "CR": "Critically endangered",
+    "EW": "Extinct in the wild",
+    "EX": "Extinct",
+    "threatened": "Threatened"
+  }
 }

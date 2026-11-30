@@ -53,3 +53,36 @@ export function MdiCog(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function VerticalDash(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height="5"
+      width="35"
+      viewBox="0 0 16 8"
+      {...props}
+    >
+      <path fillRule="evenodd" d="M7 0h2v8H7z" fill="currentColor"/>
+    </svg>
+  );
+};
+
+export function ThreatenedGroupBracket(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="90.347"
+      height="4.806"
+      viewBox="3 1.86 22 1.17"
+      {...props}
+    >
+      <path
+        fill="currentColor"
+         transform="translate(0 1.5) scale(1 .18)"
+        d="M25 7.5a3.497 3.497 0 0 0-3.497-3.497H17c-.524 0-.792-.016-1.052-.146-.24-.12-.61-.417-1.053-1.304a1 1 0 0 0-1.79 0c-.441.883-.8 1.16-1.078 1.283-.342.15-.756.167-1.592.167H6.497A3.497 3.497 0 0 0 3 7.5a1 1 0 1 0 2 0c0-.827.67-1.497 1.497-1.497h4.026c.71 0 1.541 0 2.309-.336a3.4 3.4 0 0 0 1.164-.854c.324.367.673.64 1.056.832.715.359 1.422.358 1.899.358h4.552c.827 0 1.497.67 1.497 1.497a1 1 0 0 0 2 0"
+      />
+    </svg>
+  );
+};
+

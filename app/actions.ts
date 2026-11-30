@@ -1,5 +1,6 @@
 "use server";
 import { cacheLife } from 'next/cache'
+import { IUCNCategory } from "../generated/prisma/client"
 import api from "./api/[[...route]]/route";
 
 type OrderOption = { id: number; name: string };
@@ -13,11 +14,24 @@ type SearchOption = {
 type SpeciesDetails = {
   id: number;
   scientificName: string;
+  IUCN?: IUCNCategory;
+  cornellLabCode?: string;
+  avibaseId?: string;
+  inatId?: number;
+  ebirdCode?: string;
+  gbifId?: number;
+  ncbiId?: number;
+  birdlifeId?: number;
+  macaulayCode?: string;
   size: unknown;
   images: {
     url: string;
     attribution: string;
     license: { name: string; url: string };
+  }[];
+  resourceUrls: {
+    url: string;
+    resource: { name: string }
   }[];
   genus: {
     name: string;

@@ -89,6 +89,18 @@ a:hover {
 
   .species-content {
     padding: 5px;
+    word-break: break-word;
+
+    th {
+      padding: 2px 10px 2px 0;
+      font-weight: bold;
+    }
+
+    &.link-spread {
+      a:not(:last-child) {
+        padding-right: 10px;
+      }
+    }
   }
 
   .species-image {
@@ -114,6 +126,102 @@ a:hover {
   .not-available {
     color: #888888;
     font-style: italic;
+  }
+}
+
+/* Conservation status */
+.conservation-status-wrapper {
+  display: flex;
+  justify-content: center;
+}
+.conservation-status-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+
+  .descriptor-row {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    text-align: center;
+    color: #606060;
+    font-size: 10px;
+    width: 100%;
+
+    .dash, .bracket {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dash {
+      width: 72px;
+      &.first {
+        align-items: flex-start;
+      }
+      &.last {
+        align-items: flex-end;
+      }
+    }
+    .symbol {
+      width: 35px;
+    }
+    .bracket {
+      width: 115px;
+      align-items: center;
+    }
+  }
+
+  .descriptor-row {
+    justify-content: space-between;
+  }
+
+  .ball-row {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    padding-top: 2px;
+
+    .status-ball {
+      padding: 3px 5px;
+      border: thin solid #606060;
+      border-radius: 20px;
+      text-align: center;
+      font-weight: bold;
+      color: #606060;
+      font-size: 14px;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      &.active {
+        color: white;
+      }
+      .LC&.active {
+        background-color: #006666;
+      };
+      .NT&.active {
+        background-color: #007733;
+      };
+      .VU&.active {
+        background-color: #937006;
+      };
+      .EN&.active {
+        background-color: #bb4400;
+      };
+      .CR&.active {
+        background-color: #cc3333;
+      };
+      .EW&.active {
+        background-color: black;
+      };
+      .EX&.active {
+        background-color: black;
+        color: #ff6666;
+      };
+    }
   }
 }
 
@@ -268,6 +376,7 @@ a:hover {
   }
 }
 
+/* Modal */
 .modal-content {
   border-radius: 0;
 }

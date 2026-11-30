@@ -11,7 +11,7 @@ Inspired by the marsh sandpiper, the green sandpiper, the wood sandpiper, and th
 MVP with the following features:
 - Search species by name
 - Filter species by family and order
-- Display basic species data
+- Display species name, image, taxonomy data, conservation status, identifiers, and external resources
 - Data from AviList, iNaturalist and Wikidata is parsed and seeded to Prisma PostgreSQL database
 - API established using Hono and Next.js routing
 - Unit tests for seed functions and API calls

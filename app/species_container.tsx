@@ -3,9 +3,10 @@
 import Image from "next/image";
 import React, { useEffect, useState, useReducer, useRef } from "react";
 import { useT } from 'next-i18next/client';
+import { IUCNCategory } from "../generated/prisma/enums"
 import { getSpeciesByIds } from "./actions";
 import { /*SizeData,*/ SpeciesActionKind, SpeciesAction } from "./common/types";
-import { MaterialSymbolsClose } from "./common/icons"
+import { MaterialSymbolsClose, VerticalDash, ThreatenedGroupBracket } from "./common/icons"
 import languageStore from "./stores/language-store";
 import speciesStore from "./stores/species-store";
 
@@ -31,6 +32,16 @@ const speciesReducer = (
     default:
       return state;
   }
+};
+
+const identifierData = {
+  // cornellLabCode: { name: 'Cornell lab', url: ''},
+  avibaseId: { name: 'AviBase', url: 'https://avibase.bsc-eoc.org/species.jsp?avibaseid=<'},
+  inatId: { name: 'iNaturalist', url: 'https://inaturalist.org/taxa/<'},
+  ebirdCode: { name: 'eBird', url: 'https://ebird.org/species/<'},
+  gbifId: { name: 'GBIFD', url: 'https://www.gbif.org/species/<'},
+  birdlifeId: { name: 'BirdLife', url: 'https://datazone.birdlife.org/species/factsheet/<'},
+  // macaulayCode: { name: 'Macaulay', url: ''},
 };
 
 const SpeciesContainer = () => {
@@ -92,6 +103,110 @@ const SpeciesContainer = () => {
     return <p>{label} {value}</p>;
   }*/
 
+  const renderTaxonomyData = (s: DatabaseSpecies) => {
+    return (
+      <>
+        <div className="species-subheader">
+          {t('scientific_class')}
+        </div>
+        <div className="species-content">
+          <table>
+            <tbody>
+              <tr>
+                <th scope="row">{t('order')}:</th><td>{s.genus.family.order.name}</td>
+              </tr>
+              <tr>
+                <th scope="row">{t('family')}:</th><td>{s.genus.family.name}</td>
+              </tr>
+              <tr>
+                <th scope="row">{t('genus')}:</th><td>{s.genus.name}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </>
+    );
+  };
+
+  const renderResources = (s: DatabaseSpecies) => {
+    return (
+      <>
+        <div className="species-subheader">
+          {t('resources')}
+        </div>
+        <div className="species-content link-spread">
+          {s.resourceUrls.map((r, i) => (
+            <a
+              key={`resource-${s.id}-${i}`}
+              href={r.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t('open_in_new_tab')}
+            >{r.resource.name}</a>
+          ))}
+        </div>
+      </>
+    );
+  };
+
+  const renderIdRow = (val: string | number | null, key: string) => {
+    if (!val) return null;
+
+    const base = identifierData[key as keyof typeof identifierData];
+
+    return (
+      <tr key={`id-row-${key}`}>
+        <th scope="row">{base.name}:</th>
+        <td>
+          <a
+            href={base.url.replace('<', String(val))}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={t('open_in_new_tab')}
+          >{val}</a>
+        </td>
+      </tr>
+    );
+  };
+
+  const renderIdentifiers = (s: DatabaseSpecies) => {
+    return (
+      <>
+        <div className="species-subheader">
+          {t('taxon_identifiers')}
+        </div>
+        <div className="species-content">
+          <table>
+            <tbody>
+              {Object.keys(identifierData).map((k) => {
+                const value = s[k as keyof DatabaseSpecies];
+                return renderIdRow(
+                  typeof value === "string" || typeof value === "number" ? value : null,
+                  k
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </>
+    );
+  };
+
+  const renderConservationStatus = (iucn: IUCNCategory | undefined) => {
+    if (!iucn) return null;
+
+    return (
+      <>
+        <div className="species-subheader">
+          {t('conservation_status')}
+        </div>
+        <div className="species-content">
+          <ConservationStatus iucn={iucn} />
+        </div>
+      </>
+    )
+  }
+
   const renderSpecies = () => {
     return speciesState.map((s) => {
       const key = `bird-${s.id}`;
@@ -137,13 +252,10 @@ const SpeciesContainer = () => {
               </a>
             </div>
           )}
-          <div className="species-subheader">
-            {t('scientific_class')}
-          </div>
-          <div className="species-content">
-            <p><b>{t('family')}:</b> {s.genus.family.name}</p>
-            <p><b>{t('order')}:</b> {s.genus.family.order.name}</p>
-          </div>
+          {renderConservationStatus(s.IUCN)}
+          {renderTaxonomyData(s)}
+          {renderIdentifiers(s)}
+          {renderResources(s)}
           {/*<div className="species-subheader">
             Size
           </div>
@@ -158,6 +270,48 @@ const SpeciesContainer = () => {
   };
 
   return renderSpecies();
+};
+
+const ConservationStatus = ({ iucn }:{ iucn: IUCNCategory }) => {
+  const { t } = useT('common', { keyPrefix: 'iucn' });
+
+  const renderStatusBall = (cat: string) => {
+    const suffix = cat === iucn ? ' active' : '';
+    return (
+      <div
+        key={`iucn-ball-${cat}`}
+        className={`status-ball ${cat}${suffix}`}
+        title={t(cat)}
+      >
+        <div className="ball-label">{cat}</div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="conservation-status-wrapper">
+      <div className="conservation-status-container">
+        <div>{t(iucn)}</div>
+        <div className="descriptor-row">
+          <div className="dash first">
+            <div className="ex">{t('EX')}</div>
+            <div className="symbol"><VerticalDash /></div>
+          </div>
+          <div className="bracket">
+            <div className="threatened">{t('threatened')}</div>
+            <ThreatenedGroupBracket />
+          </div>
+          <div className="dash last">
+            <div className="lc">{t('LC')}</div>
+            <div className="symbol"><VerticalDash /></div>
+          </div>
+        </div>
+        <div className="ball-row">
+          {Object.keys(IUCNCategory).map((cat) => renderStatusBall(cat))}
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default SpeciesContainer;

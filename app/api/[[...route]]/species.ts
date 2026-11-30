@@ -56,6 +56,15 @@ species.get("/species", zValidator("query", speciesByIdsQuery), async (c) => {
     select: {
       id: true,
       scientificName: true,
+      IUCN: true,
+      cornellLabCode: true,
+      avibaseId: true,
+      inatId: true,
+      ebirdCode: true,
+      gbifId: true,
+      ncbiId: true,
+      birdlifeId: true,
+      macaulayCode: true,
       size: true,
       images: {
         select: {
@@ -68,6 +77,16 @@ species.get("/species", zValidator("query", speciesByIdsQuery), async (c) => {
             },
           },
         },
+      },
+      resourceUrls: {
+        where: { OR: [
+          { languageId: null },
+          { language: { code: languageCode } }
+        ]},
+        select: {
+          url: true,
+          resource: { select: { name: true } }
+        }
       },
       genus: {
         select: {
