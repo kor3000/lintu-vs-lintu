@@ -17,6 +17,7 @@ MVP with the following features:
 - Unit tests for seed functions and API calls
 - Toggle UI language
 - Toggle for species common name language
+- Compare species images
 
 ## Set up
 
@@ -159,7 +160,6 @@ Future plans for the project:
 
 - Further utilization of BirdNet data.
 - Toggle information on display
-- Extended image comparison
 - Graphic size comparison widget
 - Range information
 - Filter species by location
@@ -169,5 +169,4 @@ Future plans for the project:
 - Dimorphism information
 - Call information
 - Suggest similar species
-- Conservation status information
 - Further unit testing

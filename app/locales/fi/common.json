@@ -13,8 +13,10 @@
   "info_modal": {
     "lintu_link_title": "LINTU vs LINTU -projektin Github-sivu",
     "birdnet_link_title": "BirdNET+ Taxonomy -projektin Github-sivu",
+    "icon_link_title": "SVG Repon sivu",
     "p1": "<anchor>LINTU vs LINTU</anchor> on vertailutyökalu lintulajeille.",
-    "p2": "Data projektia varten kerättiin käyttämällä <anchor>BirdNET+ Taxonomy -liukuhihnaa</anchor>."
+    "p2": "Data projektia varten kerättiin käyttämällä <anchor>BirdNET+ Taxonomy -liukuhihnaa</anchor>.",
+    "p3": "Sovelluksen ikonin on tehnyt <anchor>SVG Repo</anchor>."
   },
   "settings_modal": {
     "select_ui_lang": "Valitse käyttöliittymän kieli",
@@ -24,7 +26,8 @@
     "speciesCount_one": "({{count}} laji)",
     "speciesCount_other": "({{count}} lajia)"
   },
-  "view_license": "Avaa lisenssi klikkaamalla.",
+  "click_to_view_license": "Avaa lisenssi klikkaamalla.",
+  "view_license": "Avaa lisenssi.",
   "taxon_identifiers": "Taksonitunnisteet",
   "open_in_new_tab": "Avaa sivu uuteen välilehteen",
   "resources": "Ulkoiset resurssit",
@@ -38,5 +41,14 @@
     "EW": "Luonnosta hävinnyt",
     "EX": "Hävinnyt",
     "threatened": "Uhanalainen"
-  }
+  },
+  "view": {
+    "overview": "Yleiskatsaus linnuista",
+    "images": "Kuvanäkymä",
+    "sizes": "Vertaa lintulajien kokoja"
+  },
+  "no_images": "Ei kuvia saatavilla",
+  "click_to_elarge": "Suurenna klikkaamalla",
+  "prev_species": "Edellinen laji",
+  "next_species": "Seuraava laji"
 }

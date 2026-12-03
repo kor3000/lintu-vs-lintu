@@ -13,8 +13,10 @@
   "info_modal": {
     "lintu_link_title": "LINTU vs LINTU Github page",
     "birdnet_link_title": "BirdNET+ Taxonomy Github page",
+    "icon_link_title": "SVG Repo page",
     "p1": "<anchor>LINTU vs LINTU</anchor> is a bird species comparison tool.",
-    "p2": "Data for the project is gathered using the <anchor>BirdNET+ Taxonomy pipeline</anchor>."
+    "p2": "Data for the project is gathered using the <anchor>BirdNET+ Taxonomy pipeline</anchor>.",
+    "p3": "App icon made by <anchor>SVG Repo</anchor>."
   },
   "settings_modal": {
     "select_ui_lang": "Select interface language",
@@ -24,7 +26,8 @@
     "speciesCount_one": "({{count}} species)",
     "speciesCount_other": "({{count}} species)"
   },
-  "view_license": "Click to view license.",
+  "click_to_view_license": "Click to view license.",
+  "view_license": "View license.",
   "taxon_identifiers": "Taxon identifiers",
   "open_in_new_tab": "Open page in new tab",
   "resources": "External resources",
@@ -38,5 +41,14 @@
     "EW": "Extinct in the wild",
     "EX": "Extinct",
     "threatened": "Threatened"
-  }
+  },
+  "view": {
+    "overview": "Bird data overview",
+    "images": "Image view",
+    "sizes": "Compare bird species sizes"
+  },
+  "no_images": "No images available",
+  "click_to_elarge": "Click to enlarge",
+  "prev_species": "Previous species",
+  "next_species": "Next species"
 }

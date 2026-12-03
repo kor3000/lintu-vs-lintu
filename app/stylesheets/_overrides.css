@@ -19,6 +19,19 @@
   }
 }
 
+.btn-danger {
+  background-color: var(--red-med);
+  border-color: var(--red-med);
+  &:hover, &.show {
+    background-color: var(--red-dim);
+    border-color: var(--red-dim);
+  }
+  &.active, :not(.btn-check) + &.btn:active {
+    background-color: var(--red-dark);
+    border-color: var(--red-dark);
+  }
+}
+
 .dropdown-item.active {
   background-color: var(--blue-med);
 }

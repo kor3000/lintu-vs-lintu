@@ -446,7 +446,7 @@ export const handleWikipediaItem = async (speciesName: string, item: WikipediaIt
       {
         url: item.image_url.split('?')[0],
         license: 'CC_WIKIMEDIA',
-        attribution: 'CC upload to Wikimedia.'
+        attribution: 'CC upload to Wikimedia'
       },
       species
     ));

@@ -144,6 +144,13 @@ export const ModalProvider = ({ nameLanguages, children }: ModalProps) => {
             components={{ anchor: <a {...aProps} href="https://github.com/birdnet-team/birdnet-taxonomy" title={t('info_modal.birdnet_link_title')} /> }}
           />
         </p>
+        <p>
+          <Trans
+            t={t}
+            i18nKey="info_modal.p3"
+            components={{ anchor: <a {...aProps} href="https://www.svgrepo.com/" title={t('info_modal.icon_link_title')} /> }}
+          />
+        </p>
       </>
     );
     modalFooter = closeBtn();

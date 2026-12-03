@@ -11,7 +11,7 @@ const TopBarButtons = () => {
 
   return <div className="top-bar-button-container">
     <button
-      className="button info-button"
+      className="top-bar-button info-button"
       title={t('info')}
       type="button"
       aria-label={t('info')}
@@ -21,7 +21,7 @@ const TopBarButtons = () => {
       <MdiInformationOutline />
     </button>
     <button
-      className="button settings-button"
+      className="top-bar-button settings-button"
       title={t('settings')}
       type="button"
       aria-label={t('settings')}

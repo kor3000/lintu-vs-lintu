@@ -11,7 +11,7 @@ type SearchOption = {
   names: { name: string }[];
   genus: { name: string; family: { id: number } };
 };
-type SpeciesDetails = {
+export type SpeciesDetails = {
   id: number;
   scientificName: string;
   IUCN?: IUCNCategory;
